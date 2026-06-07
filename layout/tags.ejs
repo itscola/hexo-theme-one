@@ -1,0 +1,17 @@
+<div class="tags-page-layout">
+  <main class="tags-page-content">
+    <h1 class="tags-page-title"><%= page.title || '标签云' %></h1>
+    <% if (site.tags && site.tags.length) { %>
+      <div class="tags-page-cloud">
+        <% site.tags.sort('posts.length', -1).each(function(tag) { %>
+          <a href="<%= url_for(tag.path) %>" class="tags-page-tag" style="font-size: <%= Math.min(2.0, 0.85 + tag.posts.length * 0.1) %>rem">
+            <%= tag.name %>
+            <span class="tags-page-count"><%= tag.posts.length %></span>
+          </a>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <p class="tags-page-empty">暂无标签</p>
+    <% } %>
+  </main>
+</div>

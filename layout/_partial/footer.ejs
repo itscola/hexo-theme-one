@@ -1,0 +1,17 @@
+<footer class="blog-footer">
+  <% if (!theme.footer || theme.footer.enabled !== false) { %>
+  <div class="footer-content">
+    <div class="footer-section">
+      <p class="footer-brand"><%= (theme.footer && theme.footer.brand) || config.title %></p>
+      <p class="footer-desc"><%= (theme.footer && theme.footer.description) || theme.site_description || '分享技术与生活' %></p>
+    </div>
+    <div class="footer-section">
+      <% var copyright = (theme.footer && theme.footer.copyright) || '© {year} {name}. All rights reserved.'; %>
+      <% copyright = copyright.replace('{year}', date(new Date(), 'YYYY')).replace('{name}', config.title); %>
+      <p class="footer-copyright"><%- copyright %></p>
+      <% var poweredBy = (theme.footer && theme.footer.powered_by) || 'Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> &amp; Oneblog'; %>
+      <p class="footer-powered"><%- poweredBy %></p>
+    </div>
+  </div>
+  <% } %>
+</footer>

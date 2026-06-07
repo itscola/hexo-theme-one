@@ -1,0 +1,25 @@
+{
+  "name": "hexo-theme-one",
+  "version": "1.0.0",
+  "description": "OneBlog Hexo Theme",
+  "main": "layout/layout.ejs",
+  "scripts": {
+    "test": "echo \"No test specified\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itscola/hexo-theme-one.git"
+  },
+  "keywords": [
+    "hexo",
+    "theme",
+    "blog",
+    "oneblog"
+  ],
+  "author": "white_cola",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/itscola/hexo-theme-one/issues"
+  },
+  "homepage": "https://github.com/itscola/hexo-theme-one#readme"
+}

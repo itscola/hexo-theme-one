@@ -1,0 +1,42 @@
+<aside class="sidebar">
+  <% var profileSec = theme.sidebar && theme.sidebar.profile; %>
+  <% if (!profileSec || profileSec.enabled !== false) { %>
+  <!-- Profile -->
+  <div class="sidebar-section">
+    <h3 class="sidebar-title"><%= (profileSec && profileSec.title) || '关于' %></h3>
+    <div class="profile">
+      <% var avatarImg = (profileSec && profileSec.avatar) || theme.logo || theme.avatar; %>
+      <% if (avatarImg) { %>
+        <img src="<%= url_for(avatarImg) %>" alt="avatar" class="avatar" />
+      <% } %>
+      <p class="profile-name"><%= (profileSec && profileSec.name) || config.author || config.title %></p>
+      <p class="profile-desc"><%= (profileSec && profileSec.description) || theme.site_description || '分享技术与生活' %></p>
+    </div>
+  </div>
+  <% } %>
+
+  <% var catSec = theme.sidebar && theme.sidebar.categories; %>
+  <% if (!catSec || catSec.enabled !== false) { %>
+  <!-- Categories -->
+  <div class="sidebar-section">
+    <h3 class="sidebar-title"><%= (catSec && catSec.title) || '分类' %></h3>
+    <ul class="category-list">
+      <% if (site.categories && site.categories.length) { %>
+        <% var maxCats = (catSec && catSec.max_count) || 8; %>
+        <% var catIndex = 0; %>
+        <% site.categories.sort('posts.length', -1).each(function(cat) { %>
+          <% if (catIndex >= maxCats) return; %>
+          <li>
+            <a href="<%= url_for(cat.path) %>" class="category-name <%= page.path && page.path.indexOf(cat.path) === 0 ? 'active' : '' %>"><%= cat.name %></a>
+            <span class="category-count"><%= cat.posts.length %></span>
+          </li>
+          <% catIndex++; %>
+        <% }); %>
+      <% } else { %>
+        <li><span class="category-name"><%= (catSec && catSec.empty_text) || '暂无分类' %></span></li>
+      <% } %>
+    </ul>
+  </div>
+  <% } %>
+
+</aside>

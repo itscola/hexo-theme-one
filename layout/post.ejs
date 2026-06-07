@@ -1,0 +1,104 @@
+<div class="home-layout article-page-layout">
+  <%- partial('_partial/sidebar') %>
+
+  <main class="main-content article-main">
+    <article class="article-content">
+      <header class="article-header">
+        <div class="article-meta">
+          <span class="article-date"><%= date(page.date, 'YYYY-MM-DD') %></span>
+          <% if (page.categories && page.categories.length) { %>
+            <span class="article-category"><%= page.categories.first().name %></span>
+          <% } %>
+        </div>
+        <h1 class="article-title"><%= page.title %></h1>
+        <% if (page.tags && page.tags.length) { %>
+          <div class="article-tags">
+            <% page.tags.each(function(tag) { %>
+              <span class="tag"><%= tag.name %></span>
+            <% }); %>
+          </div>
+        <% } %>
+      </header>
+
+      <div class="article-body">
+        <%- page.content %>
+      </div>
+
+      <% var declCfg = theme.post && theme.post.declaration; %>
+      <% if (!declCfg || declCfg.enabled !== false) { %>
+      <!-- Article declaration -->
+      <div class="article-declaration">
+        <span class="declaration-text"><%= (declCfg && declCfg.text) || '本文为原创内容，禁止未授权转载。如需转载，请联系作者获取授权。' %></span>
+      </div>
+      <% } %>
+
+      <footer class="article-footer">
+        <div class="article-actions">
+          <a href="<%= url_for('/') %>" class="action-btn"><%= (theme.post && theme.post.back_btn) || '← 返回' %></a>
+      </div>
+    </footer>
+    <% var commentCfg = theme.post && theme.post.comment; %>
+    <% if (!commentCfg || commentCfg.enabled !== false) { %>
+    <!-- Comment Section -->
+    <section class="comment-section">
+      <div class="comment-header">
+        <h3 class="section-title">💬 评论</h3>
+      </div>
+      <% if (commentCfg && commentCfg.giscus && commentCfg.giscus.repo) { %>
+      <!-- giscus 评论（GitHub Discussions） -->
+      <div class="giscus-wrapper"></div>
+      <script src="https://giscus.app/client.js"
+        data-repo="<%= commentCfg.giscus.repo %>"
+        data-repo-id="<%= commentCfg.giscus.repo_id || '' %>"
+        data-category="<%= commentCfg.giscus.category || 'Announcements' %>"
+        data-category-id="<%= commentCfg.giscus.category_id || '' %>"
+        data-mapping="<%= commentCfg.giscus.mapping || 'pathname' %>"
+        data-strict="<%= commentCfg.giscus.strict || '0' %>"
+        data-reactions-enabled="<%= commentCfg.giscus.reactions_enabled || '1' %>"
+        data-emit-metadata="<%= commentCfg.giscus.emit_metadata || '0' %>"
+        data-input-position="<%= commentCfg.giscus.input_position || 'bottom' %>"
+        data-theme="<%= commentCfg.giscus.theme || 'light' %>"
+        data-lang="<%= commentCfg.giscus.lang || 'zh-CN' %>"
+        crossorigin="anonymous"
+        async>
+      </script>
+      <% } else { %>
+      <!-- Mock comment system (fallback) -->
+      <div class="comment-form">
+        <textarea id="commentInput" placeholder="<%= (commentCfg && commentCfg.placeholder) || '说点什么吧...' %>" class="comment-textarea" rows="3"></textarea>
+        <div class="form-footer">
+          <button class="submit-btn" onclick="submitComment()" id="submitCommentBtn"><%= (commentCfg && commentCfg.submit_btn) || '发表评论' %></button>
+        </div>
+      </div>
+      <div class="comment-list" id="commentList">
+        <div class="no-comments"><%= (commentCfg && commentCfg.no_comments) || '暂无评论，快来抢沙发吧~' %></div>
+      </div>
+      <% } %>
+    </section>
+    <% } %>
+  </article>
+
+  <!-- 悬浮文章目录 -->
+  <div class="toc-floating" id="tocFloating">
+    <div class="toc-header" id="tocHeader">
+      <span>📑 文章目录</span>
+      <button class="toc-close" onclick="hideToc()" title="关闭">×</button>
+    </div>
+    <nav class="toc-nav" id="tocNav"></nav>
+  </div>
+  <!-- 收起时的悬浮图标 -->
+  <div class="toc-collapsed" id="tocCollapsed" onclick="showToc()" title="显示文章目录">📑</div>
+</main>
+
+  <%- partial('_partial/right-sidebar') %>
+
+  <% if (!theme.back_to_top || theme.back_to_top.enabled !== false) { %>
+  <!-- Back to top button -->
+  <button class="back-to-top" id="backToTop" onclick="scrollToTop()" title="<%= (theme.back_to_top && theme.back_to_top.title) || '回到顶部' %>">↑</button>
+  <% } %>
+</div>
+<% if (!commentCfg || !commentCfg.giscus || !commentCfg.giscus.repo) { %>
+<script>
+window.ONE_COMMENT_GUEST = '<%= ((theme.post && theme.post.comment && theme.post.comment.guest_name) || "访客").replace(/'/g, "\\'") %>';
+</script>
+<% } %>

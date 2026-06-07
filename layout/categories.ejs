@@ -1,0 +1,17 @@
+<div class="tags-page-layout">
+  <main class="tags-page-content">
+    <h1 class="tags-page-title"><%= page.title || '全部分类' %></h1>
+    <% if (site.categories && site.categories.length) { %>
+      <div class="tags-page-cloud">
+        <% site.categories.sort('posts.length', -1).each(function(cat) { %>
+          <a href="<%= url_for(cat.path) %>" class="tags-page-tag" style="font-size: <%= Math.min(2.0, 0.85 + cat.posts.length * 0.12) %>rem">
+            <%= cat.name %>
+            <span class="tags-page-count"><%= cat.posts.length %></span>
+          </a>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <p class="tags-page-empty">暂无分类</p>
+    <% } %>
+  </main>
+</div>

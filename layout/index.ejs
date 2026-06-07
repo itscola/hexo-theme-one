@@ -1,0 +1,99 @@
+<div class="home-layout">
+  <%- partial('_partial/sidebar') %>
+
+  <main class="main-content home-main">
+    <section class="article-list">
+      <% if (page.posts && page.posts.length) { %>
+        <% page.posts.each(function(post) { %>
+          <article class="article-card" onclick="location.href='<%= url_for(post.path) %>'">
+            <div class="article-meta">
+              <span class="article-date"><%= date(post.date, 'YYYY-MM-DD') %></span>
+              <% if (post.categories && post.categories.length) { %>
+                <span class="article-category"><%= post.categories.first().name %></span>
+              <% } %>
+            </div>
+            <h2 class="article-title"><%= post.title %></h2>
+            <p class="article-excerpt"><%= post.excerpt ? strip_html(post.excerpt) : (post.description || '') %></p>
+            <% if (post.tags && post.tags.length) { %>
+              <div class="article-tags">
+                <% var tagCount = 0; %>
+                <% post.tags.each(function(tag) { %>
+                  <% if (tagCount < 3) { %>
+                    <span class="tag"><%= tag.name %></span>
+                  <% } %>
+                  <% tagCount++; %>
+                <% }); %>
+                <% if (post.tags.length > 3) { %>
+                  <span class="tag">+<%= post.tags.length - 3 %></span>
+                <% } %>
+              </div>
+            <% } %>
+          </article>
+        <% }); %>
+      <% } else { %>
+        <div class="no-posts">
+          <p><%= (theme.sidebar && theme.sidebar.recent_posts && theme.sidebar.recent_posts.empty_text) || '暂无文章' %></p>
+        </div>
+      <% } %>
+    </section>
+
+    <% if (page.total > 1) { %>
+      <% var prevText = (theme.pagination && theme.pagination.prev_text) || '‹ 上一页'; %>
+      <% var nextText = (theme.pagination && theme.pagination.next_text) || '下一页 ›'; %>
+      <div class="pagination">
+        <% if (page.prev) { %>
+          <a href="<%= url_for(page.prev_link) %>" class="page-btn">
+            <span class="page-arrow">‹</span> <%= prevText.replace('‹ ', '') %>
+          </a>
+        <% } else { %>
+          <button class="page-btn" disabled><span class="page-arrow">‹</span> <%= prevText.replace('‹ ', '') %></button>
+        <% } %>
+
+        <div class="page-numbers">
+          <% var totalPages = page.total; %>
+          <% var currentPage = page.current; %>
+          <%
+            var pages = [];
+            if (totalPages <= 7) {
+              for (var i = 1; i <= totalPages; i++) pages.push(i);
+            } else {
+              if (currentPage <= 4) {
+                for (var i = 1; i <= 5; i++) pages.push(i);
+                pages.push('...');
+                pages.push(totalPages);
+              } else if (currentPage >= totalPages - 3) {
+                pages.push(1);
+                pages.push('...');
+                for (var i = totalPages - 4; i <= totalPages; i++) pages.push(i);
+              } else {
+                pages.push(1);
+                pages.push('...');
+                for (var i = currentPage - 1; i <= currentPage + 1; i++) pages.push(i);
+                pages.push('...');
+                pages.push(totalPages);
+              }
+            }
+          %>
+          <% pages.forEach(function(p) { %>
+            <% if (p === '...') { %>
+              <span class="page-number ellipsis">...</span>
+            <% } else { %>
+              <a href="<%= url_for(page.base + (p === 1 ? '' : 'page/' + p + '/')) %>" 
+                 class="page-number <%= p === currentPage ? 'active' : '' %>"><%= p %></a>
+            <% } %>
+          <% }); %>
+        </div>
+
+        <% if (page.next) { %>
+          <a href="<%= url_for(page.next_link) %>" class="page-btn">
+            <%= nextText.replace(' ›', '') %> <span class="page-arrow">›</span>
+          </a>
+        <% } else { %>
+          <button class="page-btn" disabled><%= nextText.replace(' ›', '') %> <span class="page-arrow">›</span></button>
+        <% } %>
+      </div>
+    <% } %>
+  </main>
+
+  <%- partial('_partial/right-sidebar') %>
+</div>

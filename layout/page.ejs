@@ -1,0 +1,14 @@
+<div class="home-layout page-layout">
+  <%- partial('_partial/sidebar') %>
+
+  <main class="main-content page-main">
+    <article class="page-content">
+      <h1 class="page-title"><%= page.title %></h1>
+      <div class="page-body">
+        <%- page.content %>
+      </div>
+    </article>
+  </main>
+
+  <%- partial('_partial/right-sidebar') %>
+</div>

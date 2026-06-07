@@ -1,0 +1,78 @@
+<nav class="blog-nav">
+  <div class="nav-container">
+    <a href="<%= url_for('/') %>" class="logo">
+      <% var logoImg = theme.logo || theme.avatar; %>
+      <% if (logoImg) { %>
+        <img src="<%= url_for(logoImg) %>" alt="logo" class="logo-img" />
+      <% } %>
+      <span class="logo-text"><%= theme.site_name || config.title %></span>
+    </a>
+
+    <div class="right-area">
+      <div class="search-wrapper" id="searchWrapper">
+        <button class="search-btn" id="searchToggle" onclick="toggleSearch()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.35-4.35"/>
+          </svg>
+        </button>
+        <div class="search-expand">
+          <input
+            type="text"
+            placeholder="<%= theme.search_placeholder || '搜索文章...' %>"
+            id="searchInput"
+            oninput="onSearchInput()"
+            onkeydown="onSearchKeydown(event)"
+            autocomplete="off"
+          />
+          <div class="search-results" id="searchResults"></div>
+        </div>
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <% var links = theme.nav_links || null; %>
+        <% if (links && links.length && links[0].label) { %>
+          <% /* Array format: nav_links */ %>
+          <% for (var i = 0; i < links.length; i++) { %>
+            <% var item = links[i]; %>
+            <li class="<%= item.children && item.children.length ? 'nav-dropdown' : '' %>">
+              <% if (item.children && item.children.length) { %>
+                <a href="javascript:void(0)" class="nav-dropdown-trigger">
+                  <%= item.label %>
+                  <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12">
+                    <path d="m6 9 6 6 6-6"/>
+                  </svg>
+                </a>
+                <div class="nav-dropdown-menu">
+                  <% for (var j = 0; j < item.children.length; j++) { %>
+                    <% var child = item.children[j]; %>
+                    <a href="<%= url_for(child.url) %>" class="nav-dropdown-item" <%= child.url && child.url.indexOf('http') === 0 ? 'target="_blank" rel="noopener"' : '' %>><%= child.label %></a>
+                  <% } %>
+                </div>
+              <% } else { %>
+                <a href="<%= url_for(item.url) %>" <%= item.url && item.url.indexOf('http') === 0 ? 'target="_blank" rel="noopener"' : '' %>><%= item.label %></a>
+              <% } %>
+            </li>
+          <% } %>
+        <% } else { %>
+          <% /* Legacy format: nav (key-value pairs) */ %>
+          <% var navItems = theme.nav || { 主页: '/', 关于: '/about', 联系: '/contact' }; %>
+          <% for (var name in navItems) { %>
+            <li>
+              <a href="<%= url_for(navItems[name]) %>"><%= name %></a>
+            </li>
+          <% } %>
+        <% } %>
+      </ul>
+
+      <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Search overlay backdrop -->
+  <div class="search-overlay" id="searchOverlay" onclick="closeSearch()"></div>
+</nav>

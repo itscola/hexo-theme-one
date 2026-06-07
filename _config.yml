@@ -1,0 +1,181 @@
+# ============================================
+# OneBlog Hexo Theme - Full Configuration
+# ============================================
+
+# --------------------------------------------
+# Site Identity
+# --------------------------------------------
+# Logo image (path relative to source/ or full URL)
+logo: /images/default-avatar.jpg
+# Site name shown in nav (defaults to config.title)
+site_name:
+# Site description shown in sidebar profile
+site_description: 分享技术与生活
+
+# --------------------------------------------
+# Navigation Bar
+# --------------------------------------------
+# Nav links with dropdown support (array format)
+# Each item can have either:
+#   - label + url: simple link
+#   - label + children: dropdown menu
+nav_links:
+  - label: 主页
+    url: /
+  - label: 关于
+    url: /about
+  - label: 标签
+    url: /tags/
+  - label: 分类
+    url: /categories/
+  - label: 联系
+    url: /contact
+  - label: 更多
+    children:
+      - label: GitHub 主页
+        url: https://github.com
+      - label: 掘金
+        url: https://juejin.cn
+      - label: SegmentFault
+        url: https://segmentfault.com
+
+# Legacy nav config (key-value pairs, used as fallback if nav_links is not set)
+nav:
+  主页: /
+  关于: /about
+  联系: /contact
+
+# Search placeholder text
+search_placeholder: 搜索文章...
+
+# --------------------------------------------
+# Sidebar - Left
+# --------------------------------------------
+sidebar:
+  # Profile section
+  profile:
+    enabled: true
+    title: 关于
+    # Avatar image (overrides top-level logo)
+    avatar:
+    # Name shown below avatar (defaults to config.author)
+    name:
+    # Description (overrides top-level site_description)
+    description:
+
+  # Categories section
+  categories:
+    enabled: true
+    title: 分类
+    empty_text: 暂无分类
+    max_count: 8
+
+  # Recent posts section
+  recent_posts:
+    enabled: true
+    title: 最新文章
+    empty_text: 暂无文章
+    max_count: 5
+
+# --------------------------------------------
+# Sidebar - Right
+# --------------------------------------------
+right_sidebar:
+  # Tag cloud section
+  tagcloud:
+    enabled: true
+    title: 标签云
+    empty_text: 暂无标签
+    max_count: 10
+    view_all_text: 查看全部 →
+
+  # Friend links section
+  friends:
+    enabled: true
+    title: 友链
+    # Friend links defined below under friend_links
+
+  # Recent comments section
+  recent_comments:
+    enabled: true
+    title: 最新评论
+    items:
+      - author: 欢迎
+        content: 欢迎来到我的博客！
+        time: 现在
+
+# --------------------------------------------
+# Friend Links
+# --------------------------------------------
+friend_links:
+  GitHub: https://github.com
+  掘金: https://juejin.cn
+  SegmentFault: https://segmentfault.com
+
+# --------------------------------------------
+# Article / Post Page
+# --------------------------------------------
+post:
+  # Back button text
+  back_btn: ← 返回
+
+  # Article declaration (shown between article body and back button)
+  # Supports HTML. Set text to empty to hide.
+  declaration:
+    enabled: true
+    text: '本文为原创内容，禁止未授权转载。如需转载，请联系作者获取授权。'
+    icon: '📝'
+
+  # Comment section - supports giscus (GitHub Discussions) or simple mock
+  comment:
+    enabled: false
+    # --- giscus configuration ---
+    # Leave repo empty to use the simple mock comment system.
+    # Setup: https://giscus.app
+    giscus:
+      # GitHub repository: owner/repo (e.g. 'itscola/my-blog')
+      repo:
+      repo_id:
+      category: Announcements
+      category_id:
+      mapping: pathname
+      strict: '0'
+      reactions_enabled: '1'
+      emit_metadata: '0'
+      input_position: bottom
+      theme: light
+      lang: zh-CN
+
+    # Mock comment config (used when giscus is not configured)
+    placeholder: 说点什么吧...
+    submit_btn: 发表评论
+    no_comments: 暂无评论，快来抢沙发吧~
+    guest_name: 访客
+
+# --------------------------------------------
+# Footer
+# --------------------------------------------
+footer:
+  enabled: true
+  # Left side - brand name (defaults to config.title)
+  brand:
+  # Left side - description (defaults to site_description)
+  description:
+  # Copyright template
+  copyright: '© {year} {name}. All rights reserved.'
+  # Powered by line (right side) — supports HTML for links
+  powered_by: 'Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> &amp; <a href="https://github.com/itscola/oneblog-hexo" target="_blank" rel="noopener">Oneblog</a>'
+
+# --------------------------------------------
+# Back to Top Button
+# --------------------------------------------
+back_to_top:
+  enabled: true
+  title: 回到顶部
+
+# --------------------------------------------
+# Pagination
+# --------------------------------------------
+pagination:
+  prev_text: '‹ 上一页'
+  next_text: 下一页 ›

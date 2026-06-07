@@ -1,0 +1,67 @@
+<aside class="right-sidebar">
+  <% var tagSec = theme.right_sidebar && theme.right_sidebar.tagcloud; %>
+  <% if (!tagSec || tagSec.enabled !== false) { %>
+  <!-- Tag Cloud -->
+  <div class="sidebar-section">
+    <h3 class="sidebar-title"><%= (tagSec && tagSec.title) || '标签云' %></h3>
+    <div class="tag-cloud">
+      <% if (site.tags && site.tags.length) { %>
+        <% var maxTags = (tagSec && tagSec.max_count) || 10; %>
+        <% var tagIndex = 0; %>
+        <% site.tags.sort('posts.length', -1).each(function(tag) { %>
+          <% if (tagIndex >= maxTags) return; %>
+          <a href="<%= url_for(tag.path) %>" class="tag" style="font-size: <%= Math.min(1.0, 0.7 + tag.posts.length * 0.06) %>rem">
+            <%= tag.name %>
+          </a>
+          <% tagIndex++; %>
+        <% }); %>
+      <% } else { %>
+        <span class="tag"><%= (tagSec && tagSec.empty_text) || '暂无标签' %></span>
+      <% } %>
+    </div>
+  </div>
+  <% } %>
+
+  <% var friendSec = theme.right_sidebar && theme.right_sidebar.friends; %>
+  <% if (!friendSec || friendSec.enabled !== false) { %>
+  <!-- Friend Links -->
+  <div class="sidebar-section">
+    <h3 class="sidebar-title"><%= (friendSec && friendSec.title) || '友链' %></h3>
+    <ul class="friend-links">
+      <% if (theme.friend_links) { %>
+        <% for (var name in theme.friend_links) { %>
+          <li>
+            <a href="<%= theme.friend_links[name] %>" target="_blank" rel="noopener"><%= name %></a>
+          </li>
+        <% } %>
+      <% } %>
+    </ul>
+  </div>
+  <% } %>
+
+  <% var commentSec = theme.right_sidebar && theme.right_sidebar.recent_comments; %>
+  <% if (!commentSec || commentSec.enabled !== false) { %>
+  <!-- Recent Comments -->
+  <div class="sidebar-section">
+    <h3 class="sidebar-title"><%= (commentSec && commentSec.title) || '最新评论' %></h3>
+    <ul class="recent-comments" id="recentComments">
+      <% if (commentSec && commentSec.items && commentSec.items.length) { %>
+        <% for (var i = 0; i < commentSec.items.length; i++) { %>
+          <% var item = commentSec.items[i]; %>
+          <li>
+            <div class="comment-author"><%= item.author %></div>
+            <div class="comment-content"><%= item.content %></div>
+            <div class="comment-time"><%= item.time %></div>
+          </li>
+        <% } %>
+      <% } else { %>
+        <li>
+          <div class="comment-author">欢迎</div>
+          <div class="comment-content">欢迎来到我的博客！</div>
+          <div class="comment-time">现在</div>
+        </li>
+      <% } %>
+    </ul>
+  </div>
+  <% } %>
+</aside>
