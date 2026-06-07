@@ -164,7 +164,7 @@ footer:
   # Copyright template
   copyright: '© {year} {name}. All rights reserved.'
   # Powered by line (right side) — supports HTML for links
-  powered_by: 'Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> &amp; <a href="https://github.com/itscola/oneblog-hexo" target="_blank" rel="noopener">Oneblog</a>'
+  powered_by: 'Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> &amp; <a href="https://github.com/itscola/hexo-theme-one" target="_blank" rel="noopener">Oneblog</a>'
 
 # --------------------------------------------
 # Back to Top Button
