@@ -2,6 +2,10 @@
 
 A clean, elegant, and responsive Hexo blog theme.
 
+<img width="3248" height="1972" alt="image" src="https://github.com/user-attachments/assets/7ad99b6c-5dcd-4388-a940-0756beeda0a9" />
+
+<img width="3248" height="1972" alt="image" src="https://github.com/user-attachments/assets/9d61b512-edc9-48ef-b2d5-bdf490247121" />
+
 ---
 
 ## Features
