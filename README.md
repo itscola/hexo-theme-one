@@ -24,5 +24,3 @@ A clean, elegant, and responsive Hexo blog theme.
 cd your-hexo-site
 git clone https://github.com/itscola/hexo-theme-one themes/one
 ```
-## Credits
-Inspired by the [Icarus](https://github.com/ppoffice/hexo-theme-icarus) theme design.
